@@ -89,5 +89,7 @@ deps-update: ## Update dependencies
 # Check everything
 check: format vet lint test ## Run all checks (format, vet, lint, test)
 
+quality: vet test ## Vet and test without rewriting files
+
 # Quick development cycle
 dev: format vet test ## Quick development cycle (format, vet, test)

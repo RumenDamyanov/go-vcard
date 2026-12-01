@@ -1,21 +1,21 @@
 # go-vcard
 
-[![CI](https://github.com/rumendamyanov/go-vcard/actions/workflows/ci.yml/badge.svg)](https://github.com/rumendamyanov/go-vcard/actions/workflows/ci.yml)
-![CodeQL](https://github.com/rumendamyanov/go-vcard/actions/workflows/github-code-scanning/codeql/badge.svg)
-![Dependabot](https://github.com/rumendamyanov/go-vcard/actions/workflows/dependabot/dependabot-updates/badge.svg)
-[![codecov](https://codecov.io/gh/rumendamyanov/go-vcard/branch/master/graph/badge.svg)](https://codecov.io/gh/rumendamyanov/go-vcard)
+[![CI](https://github.com/RumenDamyanov/go-vcard/actions/workflows/ci.yml/badge.svg)](https://github.com/RumenDamyanov/go-vcard/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/RumenDamyanov/go-vcard/actions/workflows/github-code-scanning/codeql/badge.svg)](https://github.com/RumenDamyanov/go-vcard/actions/workflows/github-code-scanning/codeql)
+[![Dependabot](https://github.com/RumenDamyanov/go-vcard/actions/workflows/dependabot/dependabot-updates/badge.svg)](https://github.com/RumenDamyanov/go-vcard/actions/workflows/dependabot/dependabot-updates)
+[![codecov](https://codecov.io/gh/RumenDamyanov/go-vcard/branch/master/graph/badge.svg)](https://codecov.io/gh/RumenDamyanov/go-vcard)
 [![Go Report Card](https://goreportcard.com/badge/go.rumenx.com/vcard?)](https://goreportcard.com/report/go.rumenx.com/vcard)
 [![Go Reference](https://pkg.go.dev/badge/go.rumenx.com/vcard.svg)](https://pkg.go.dev/go.rumenx.com/vcard)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/rumendamyanov/go-vcard/blob/master/LICENSE.md)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/RumenDamyanov/go-vcard/blob/master/LICENSE.md)
 
-A framework-agnostic Go module for generating vCard files (.vcf) compatible with major contact managers (iOS, Android, Gmail, iCloud, etc.). Inspired by [php-vcard](https://github.com/RumenDamyanov/php-vcard), this package works seamlessly with any Go web framework including Gin, Echo, Fiber, Chi, and standard net/http.
+A framework-agnostic Go module for generating vCard files (.vcf). It works with Gin, Echo, Fiber, Chi, and standard net/http. The PHP package is [php-vcard](https://github.com/RumenDamyanov/php-vcard). There is no npm package. Each repository documents its own methods.
 
 ## Features
 
 • **Framework-agnostic**: Use with Gin, Echo, Fiber, Chi, or standard net/http
 • **vCard 3.0/4.0 support**: Generate standards-compliant vCard files
 • **Rich content**: Supports names, emails, phones, addresses, organizations, photos, and more
-• **Modern Go**: Type-safe, extensible, and robust (Go 1.22+)
+• **Modern Go**: Type-safe, extensible, and robust (Go 1.26.10+ or 1.27.3+)
 • **High test coverage**: 90+% coverage with comprehensive test suite and CI/CD integration
 • **Easy integration**: Simple API, drop-in for handlers/middleware
 • **Production ready**: Used in production environments
@@ -106,12 +106,12 @@ card.AddPhone("+1-555-123-4567", vcard.PhoneWork).
     AddPhone("+1-555-555-5555", vcard.PhoneMobile)
 
 // Add detailed address
-card.AddAddress(
+card.AddAddressExtended(
     "123 Business Ave",     // Street
     "Suite 100",            // Extended
     "Business City",        // City
     "CA",                   // Region
-    "90210",               // Postal Code
+    "90210",                // Postal Code
     "United States",        // Country
     vcard.AddressWork,      // Type
 )
@@ -156,7 +156,7 @@ go get go.rumenx.com/vcard/adapters/gin    # or echo, fiber, chi
 **2. Copy Example Applications** — For quick start with full applications:
 ```bash
 # Clone and run complete example servers
-git clone https://github.com/rumendamyanov/go-vcard.git
+git clone https://github.com/RumenDamyanov/go-vcard.git
 cd go-vcard/examples/gin-adapter && go run main.go
 ```
 
@@ -164,7 +164,7 @@ cd go-vcard/examples/gin-adapter && go run main.go
 
 ```bash
 # Clone the repository
-git clone https://github.com/rumendamyanov/go-vcard.git
+git clone https://github.com/RumenDamyanov/go-vcard.git
 cd go-vcard
 
 # Run Gin example (port 8080)
@@ -350,11 +350,10 @@ card.AddContact(contact)
 
 For comprehensive documentation and examples:
 
-• 📚 [Quick Start Guide](https://github.com/RumenDamyanov/go-vcard/wiki/Quick-Start.md) - Get up and running quickly
-• 🔧 [Basic Usage](https://github.com/RumenDamyanov/go-vcard/wiki/Basic-Usage.md) - Core functionality and examples
-• 🚀 [Advanced Usage](https://github.com/RumenDamyanov/go-vcard/wiki/Advanced-Usage.md) - Advanced features and customization
-• 🔌 [Framework Integration](https://github.com/RumenDamyanov/go-vcard/wiki/Framework-Integration.md) - Integration with popular frameworks
-• 🎯 [Best Practices](https://github.com/RumenDamyanov/go-vcard/wiki/Best-Practices.md) - Performance tips and recommendations
+• 📚 [Wiki](https://github.com/RumenDamyanov/go-vcard/wiki) — Fields, versions, and framework adapters
+• ⚡ [Quick Start](https://github.com/RumenDamyanov/go-vcard/wiki/Quick-Start)
+• 📝 [Fields](https://github.com/RumenDamyanov/go-vcard/wiki/Fields)
+• 🧩 [Frameworks](https://github.com/RumenDamyanov/go-vcard/wiki/Frameworks)
 • 🤝 [Contributing Guidelines](https://github.com/RumenDamyanov/go-vcard/blob/master/CONTRIBUTING.md) - How to contribute to this project
 • 🔒 [Security Policy](https://github.com/RumenDamyanov/go-vcard/blob/master/SECURITY.md) - Security guidelines and vulnerability reporting
 • 💝 [Funding & Support](https://github.com/RumenDamyanov/go-vcard/blob/master/FUNDING.md) - Support and sponsorship information
@@ -364,6 +363,9 @@ For comprehensive documentation and examples:
 ### Running Tests
 
 ```bash
+# Vet and test
+make quality
+
 # Run all tests
 go test ./...
 
@@ -407,7 +409,7 @@ If you find this package helpful, consider:
 
 • ⭐ Starring the repository
 • 💝 [Supporting development](https://github.com/RumenDamyanov/go-vcard/blob/master/FUNDING.md)
-• 🐛 [Reporting issues](https://github.com/rumendamyanov/go-vcard/issues)
+• 🐛 [Reporting issues](https://github.com/RumenDamyanov/go-vcard/issues)
 • 🤝 [Contributing improvements](https://github.com/RumenDamyanov/go-vcard/blob/master/CONTRIBUTING.md)
 
 ## License
