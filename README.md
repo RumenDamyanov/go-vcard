@@ -8,7 +8,9 @@
 [![Go Reference](https://pkg.go.dev/badge/go.rumenx.com/vcard.svg)](https://pkg.go.dev/go.rumenx.com/vcard)
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/RumenDamyanov/go-vcard/blob/master/LICENSE.md)
 
-A framework-agnostic Go module for generating vCard files (.vcf). It works with Gin, Echo, Fiber, Chi, and standard net/http. The PHP package is [php-vcard](https://github.com/RumenDamyanov/php-vcard). There is no npm package. Each repository documents its own methods.
+A framework-agnostic Go module for generating vCard files (.vcf). It works with Gin, Echo, Fiber, Chi, and standard net/http. The PHP package is [php-vcard](https://github.com/RumenDamyanov/php-vcard) and the Rust crate is [rust-vcard](https://github.com/RumenDamyanov/rust-vcard). There is no npm package. Each repository documents its own methods.
+
+Other Go modules: [go-chatbot](https://github.com/RumenDamyanov/go-chatbot), [go-feed](https://github.com/RumenDamyanov/go-feed), [go-geolocation](https://github.com/RumenDamyanov/go-geolocation), and [go-sitemap](https://github.com/RumenDamyanov/go-sitemap).
 
 ## Features
 
